@@ -54,7 +54,7 @@ npm install
 npm run dev
 ```
 
-4. Open your browser and navigate to `http://localhost:8080`
+4. Open your browser and navigate to `http://localhost:8081`
 
 ## Available Scripts
 
@@ -89,5 +89,6 @@ Data refreshes every 60 seconds automatically to keep information current.
 Fully responsive layout that works seamlessly across desktop, tablet, and mobile devices.
 
 ## License
+
 
 MIT License - feel free to use this project for your own purposes.
