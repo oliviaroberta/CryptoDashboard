@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Crypto Dashboard Design System - Professional Dark Theme */
+
+@layer base {
+  :root {
+    /* Dark crypto dashboard theme */
+    --background: 220 13% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 220 13% 12%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 13% 12%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 220 13% 8%;
+
+    --secondary: 220 13% 16%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 220 13% 16%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 217 91% 60%;
+    --accent-foreground: 220 13% 8%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 13% 20%;
+    --input: 220 13% 16%;
+    --ring: 217 91% 60%;
+    
+    /* Crypto specific colors */
+    --crypto-green: 142 71% 45%;
+    --crypto-red: 0 84% 60%;
+    --crypto-neutral: 215 20% 65%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(217 91% 60%), hsl(217 91% 45%));
+    --gradient-card: linear-gradient(145deg, hsl(220 13% 12%), hsl(220 13% 14%));
+    --gradient-hero: linear-gradient(135deg, hsl(220 13% 8%), hsl(220 13% 12%));
+    
+    /* Shadows */
+    --shadow-crypto: 0 10px 30px -10px hsl(217 91% 60% / 0.1);
+    --shadow-card: 0 4px 20px -4px hsl(220 13% 4% / 0.3);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: all 0.15s ease-out;
+
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background: var(--gradient-hero);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .crypto-card {
+    @apply bg-card border border-border rounded-lg p-6 shadow-lg;
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-card);
+    transition: var(--transition-smooth);
+  }
+  
+  .crypto-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-crypto);
+  }
+  
+  .price-positive {
+    color: hsl(var(--crypto-green));
+  }
+  
+  .price-negative {
+    color: hsl(var(--crypto-red));
+  }
+  
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite alternate;
+  }
+  
+  @keyframes pulse-glow {
+    from { box-shadow: var(--shadow-card); }
+    to { box-shadow: var(--shadow-crypto); }
+  }
+}
